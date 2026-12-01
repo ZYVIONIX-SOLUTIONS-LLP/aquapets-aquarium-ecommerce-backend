@@ -408,6 +408,7 @@ export const trackShipment = async (req: Request, res: Response, next: NextFunct
         if (upper.includes("DELIVERED")) {
           orderMatch.orderStatus = "Delivered";
           orderMatch.paymentStatus = "Paid";
+          if (!orderMatch.deliveredAt) orderMatch.deliveredAt = new Date();
         } else if (upper.includes("OUT FOR DELIVERY")) {
           orderMatch.orderStatus = "Out for Delivery";
         }
@@ -683,6 +684,7 @@ export const handleShiprocketWebhook = async (req: Request, res: Response, next:
     if (normalizedStatus.includes("DELIVERED")) {
       order.orderStatus = "Delivered";
       order.paymentStatus = "Paid";
+      if (!order.deliveredAt) order.deliveredAt = new Date();
     } else if (normalizedStatus.includes("OUT FOR DELIVERY") || normalizedStatus.includes("OUT_FOR_DELIVERY")) {
       order.orderStatus = "Out for Delivery";
     } else if (

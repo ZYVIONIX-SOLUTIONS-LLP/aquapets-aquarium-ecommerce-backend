@@ -4,6 +4,8 @@ import {
   getOrders,
   getOrderByIdOrNumber,
   updateOrderStatus,
+  requestOrderReturn,
+  updateReturnRequestStatus,
   deleteOrder,
 } from "../controllers/orderController.js";
 import { handleShiprocketWebhook, verifyWebhookEndpoint } from "../controllers/shippingController.js";
@@ -22,6 +24,8 @@ router.post("/", authenticate, createOrder);
 router.get("/", authenticateOptional, getOrders);
 router.get("/:identifier", getOrderByIdOrNumber);
 router.put("/:id/status", authenticate, requireAdmin, updateOrderStatus);
+router.post("/:id/return", authenticate, requestOrderReturn);
+router.put("/:id/return", authenticate, requireAdmin, updateReturnRequestStatus);
 router.delete("/:id", authenticate, requireAdmin, deleteOrder);
 
 export default router;

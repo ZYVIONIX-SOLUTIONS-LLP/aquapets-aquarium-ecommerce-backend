@@ -39,6 +39,15 @@ export interface IShiprocketDetails {
   activities?: IShiprocketActivity[];
 }
 
+export interface IReturnRequest {
+  requested: boolean;
+  status: "NONE" | "REQUESTED" | "APPROVED" | "REJECTED" | "COMPLETED";
+  reason?: string;
+  requestedAt?: Date;
+  resolvedAt?: Date;
+  adminNote?: string;
+}
+
 export interface IOrder extends Document {
   orderNumber: string;
   userId?: Types.ObjectId;
@@ -57,6 +66,8 @@ export interface IOrder extends Document {
   paymentStatus: "PENDING" | "PAID" | "FAILED" | "REFUNDED" | "Pending" | "Paid" | "Failed" | "Refunded";
   orderStatus: "CREATED" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED" | "Placed" | "Confirmed" | "Processing" | "Packed" | "Out for Delivery" | "Delivered" | "Cancelled";
   shiprocket: IShiprocketDetails;
+  deliveredAt?: Date;
+  returnRequest?: IReturnRequest;
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -141,6 +152,19 @@ const orderSchema = new Schema<IOrder>(
       index: true,
     },
     shiprocket: { type: shiprocketDetailsSchema, default: () => ({}) },
+    deliveredAt: { type: Date },
+    returnRequest: {
+      requested: { type: Boolean, default: false },
+      status: {
+        type: String,
+        enum: ["NONE", "REQUESTED", "APPROVED", "REJECTED", "COMPLETED"],
+        default: "NONE",
+      },
+      reason: { type: String },
+      requestedAt: { type: Date },
+      resolvedAt: { type: Date },
+      adminNote: { type: String },
+    },
     notes: { type: String },
   },
   {
